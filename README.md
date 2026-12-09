@@ -39,6 +39,10 @@ For other operating systems:
    - `start_torq_demo_mac_extra.sh`
    - run `torq.sh` with the following argument: `start monitor1 reporter1 filealerter1 dqc1 dqcdb1 dqe1 dqedb1`
 
+## Choosing the Engine
+
+With TorQ 6.0.0 the Starter Pack also runs on other engines: L, Korze and PeachQ.  On Linux, export QCMD and start the stack with torq.sh as usual; QCMD defaults to q.  See [Getting Started](https://dataintellecttech.github.io/TorQ-Finance-Starter-Pack/gettingstarted/#choosing-the-engine).
+
 ## Updating the Documentation with Mkdocs
 
 To make changes to the documentation website you must simply use this command while in the branch you have made the changes on:
@@ -56,6 +60,11 @@ Then:
 Head to the address it gives you to check if your changes have worked. More information about using mkdocs can be found [here](http://www.mkdocs.org/)
 
 ## Release Notes
+- **1.13.0, Dec 2026**
+  * For TorQ 6.0.0: every process is started with $QCMD (the qcmd column of process.csv is left blank), so the stack can run on another engine
+  * setenv.sh keeps a QCMD exported before it is sourced, and defaults it to q
+  * Portable code in feed.q and metrics.q
+  * tests/engine_test.sh checks the QCMD setting and feed.q
 - **1.11.0, Mar 2021**
   * Make dummy feed more random
   * Use waiting connections in subscribers

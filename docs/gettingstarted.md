@@ -83,6 +83,42 @@ could not narrow it down to a specific hardware/windows/kdb+ version
 issue. Most versions of windows ran correctly every time (as did all
 versions of Linux/macOS).
 
+### Choosing the engine
+
+With TorQ 6.0.0 the Starter Pack runs on kdb+ and KDB-X, and on other
+engines: L, Korze and PeachQ. On Linux, torq.sh starts every process
+with the command in QCMD, which defaults to q. To use another engine,
+export QCMD before starting the stack (from the directory you
+installed into):
+
+    export QCMD=/path/to/engine/q
+    ./deploy/bin/torq.sh start all
+
+To run one process with a different command, put it in the qcmd column
+of that process's line in appconfig/process.csv; a blank qcmd means
+$QCMD. Each process prints the engine it is running on in its banner and
+out log.
+
+For example, to run the stack on PeachQ with the second HDB, hdb2, on L,
+give hdb2's line a qcmd (the last column) in appconfig/process.csv:
+
+    localhost,{KDBBASEPORT}+4,hdb,hdb2,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,60,4000,${KDBHDB},1,,/path/to/l/q
+
+and start the stack with PeachQ as the default:
+
+    export QCMD=/path/to/peachq/q
+    ./deploy/bin/torq.sh start all
+
+Every process except hdb2 runs on PeachQ. At end of day the WDB, on
+PeachQ, writes the new partition, and both HDBs reload it and answer
+queries on it. When you mix engines, make sure that an engine which
+reads a database can read the files the writing engine wrote: here the
+HDB written by PeachQ is read by L. The Windows and macOS start scripts call q directly, so on
+those systems the engine is whatever q is on the path.
+
+More on engines is in the [TorQ
+documentation](https://dataintellecttech.github.io/TorQ/gettingstarted/#choosing-the-engine).
+
 ### Linux and macOS
 
 To start and stop the system, Linux users should use torq.sh with the appropriate 
