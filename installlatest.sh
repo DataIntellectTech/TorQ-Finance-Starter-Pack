@@ -4,10 +4,10 @@
 #bash installlatest.sh
 
 get_latest_release() {
-	curl --silent "https://api.github.com/repos/$1/releases/latest" | grep -Po '"tag_name": "\K.*?(?=")'
+	curl --silent "https://api.github.com/repos/$1/releases/latest" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p'
 }
 
-wget https://raw.githubusercontent.com/DataIntellectTech/TorQ/master/installtorqapp.sh
+curl -fsSLO https://raw.githubusercontent.com/DataIntellectTech/TorQ/master/installtorqapp.sh
 
 torq_latest=`get_latest_release "DataIntellectTech/TorQ"`
 
@@ -27,7 +27,7 @@ else
 	exit 1
 fi
 
-wget --content-disposition https://github.com/DataIntellectTech/TorQ/archive/$torq_latest.tar.gz
+curl -fsSLOJ https://github.com/DataIntellectTech/TorQ/archive/$torq_latest.tar.gz
 
 echo $torq_latest
 
@@ -65,7 +65,7 @@ else
 fi
 
 
-wget --content-disposition https://github.com/DataIntellectTech/TorQ-Finance-Starter-Pack/archive/$torq_fsp_latest.tar.gz
+curl -fsSLOJ https://github.com/DataIntellectTech/TorQ-Finance-Starter-Pack/archive/$torq_fsp_latest.tar.gz
 
 echo $torq_fsp_latest
 
